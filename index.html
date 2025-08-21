@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SQL Playground</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+<h1>SQL Playground</h1>
+<div id="db-status">No database attached</div>
+<div class="actions">
+<label class="upload-btn">
+<input type="file" id="dbfile" accept=".db,.sqlite,.sqlite3" />
+<span>Upload DB</span>
+</label>
+<button id="demoBtn" title="Create a demo DB with sample tables">Use Demo DB</button>
+<a id="downloadLink" class="link" href="#" hidden>Download DB</a>
+</div>
+</header>
+
+
+<main>
+<section class="editor">
+<div class="bar">
+<span>SQL Workspace</span>
+<div class="right">
+<button id="runBtn">Run (Cmd/Ctrl+Enter)</button>
+<select id="snippets">
+<option value="">Snippets…</option>
+<option value="SELECT * FROM users;">SELECT * from users</option>
+<option value="SELECT name, type FROM sqlite_schema ORDER BY name LIMIT 50;">List tables</option>
+<option value="CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT);">Create table</option>
+<option value="INSERT INTO notes (body) VALUES ('Hello');">Insert row</option>
+</select>
+</div>
+</div>
+<textarea id="sql" placeholder="Write a single SQL statement here…"></textarea>
+<div id="error" class="error" hidden></div>
+</section>
+
+
+<section class="results">
+<div class="bar">
+<span>Results</span>
+<div id="meta"></div>
+</div>
+<div id="table-wrap" class="table-wrap"></div>
+</section>
+</main>
+
+
+<footer>
+<small>SQLite executes on the server. Upload a .db/.sqlite file or use the demo DB. One statement per run.</small>
+</footer>
+
+
+<script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+:root {
+--bg: #0f172a;
+--panel: #111827;
+--muted: #334155;
+--text: #e5e7eb;
+--accent: #22d3ee;
+--accent-2: #60a5fa;
+--error: #ef4444;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+margin: 0;
+background: linear-gradient(120deg, var(--bg), #090c1b 50%, #0a0f22);
+color: var(--text);
+font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial;
+}
+header {
+display: flex; align-items: center; justify-content: space-between;
+gap: 12px; padding: 14px 18px; background: var(--panel); border-bottom: 1px solid #1f2937; position: sticky; top: 0; z-index: 10;
+}
+h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
+#db-status { color: var(--muted); }
+.actions { display: flex; gap: 10px; align-items: center; }
+button, .upload-btn span, .link {
+background: linear-gradient(180deg, var(--accent), var(--accent-2));
+color: #0b1020; border: none; padding: 8px 12px; border-radius: 12px; font-weight: 600; cursor: pointer;
+box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+button:hover, .upload-btn span:hover { filter: brightness(1.05); }
+
+
+.upload-btn { position: relative; overflow: hidden; }
+.upload-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.link { text-decoration: none; display: inline-block; background: transparent; color: var(--accent); padding: 0; }
+.link[hidden] { display: none; }
+
+
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+.editor, .results { background: #0b132a; border: 1px solid #1f2937; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #0a1226; border-bottom: 1px solid #1f2937; }
+.bar span { font-weight: 700; letter-spacing: .3px; }
+.bar .right { display: flex; align-items: center; gap: 8px; }
+#sql { width: 100%; height: 280px; background: #0d1733; color: var(--text); border: none; outline: none; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size: 14px; }
+.error { color: var(--error); padding: 8px 12px; border-top: 1px solid #1f2937; }
